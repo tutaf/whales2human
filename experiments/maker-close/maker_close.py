@@ -6,6 +6,7 @@ Rules and thresholds: plan.md. Prints no click times. Needs numpy.
 """
 import hashlib
 import sys
+from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
@@ -91,6 +92,23 @@ def tell(label, got, rng, truth=True):
     return named / total.sum(), dict(zip(dates, n.tolist()))
 
 
+def pair(k, start):
+    """Every made-up case of one pair, with its own seed."""
+    rng, (a, b, _) = np.random.default_rng([20261222, k]), cm.CLOSE[k]
+    day, runs = a[:8], {w: [] for w in ("A", "A5", "Amid", "B", "0")}
+    away = [o for t in start if t[:8] != day for o in start[t]]
+    for x in start[a]:
+        for y in start[b]:
+            for _ in range(2):
+                for m, l in ((x, y), (y, x)):
+                    runs["A"].append((day, world_a(m, l, rng)))
+                    runs["A5"].append((day, world_a(m, l, rng, miss=.05)))
+                    runs["Amid"].append((day, world_a(m, l, rng, middle=True)))
+                runs["B"].append((day, world_b(x, y, away[rng.integers(len(away))], rng)))
+                runs["0"].append((day, world_0(x, y, rng)))
+    return runs
+
+
 def main():
     rng = np.random.default_rng(20261222)
     clicks = cm.read(sys.argv[1])
@@ -103,19 +121,9 @@ def main():
         start[a] = [(ta, *o) for o in onsets(ta, sa)]
         start[b] = [(tb, *o) for o in onsets(tb, sb)]
         print(f"{a} {b[-1]}: clean onsets {len(start[a])} and {len(start[b])}")
-    runs = {k: [] for k in ("A", "A5", "Amid", "B", "0")}
-    for a, b, _ in cm.CLOSE:
-        day = a[:8]
-        away = [o for t in start if t[:8] != day for o in start[t]]
-        for x in start[a]:
-            for y in start[b]:
-                for _ in range(2):
-                    for m, l in ((x, y), (y, x)):
-                        runs["A"].append((day, world_a(m, l, rng)))
-                        runs["A5"].append((day, world_a(m, l, rng, miss=.05)))
-                        runs["Amid"].append((day, world_a(m, l, rng, middle=True)))
-                    runs["B"].append((day, world_b(x, y, away[rng.integers(len(away))], rng)))
-                    runs["0"].append((day, world_0(x, y, rng)))
+    with Pool(len(cm.CLOSE)) as pool:
+        parts = pool.starmap(pair, [(k, start) for k in range(len(cm.CLOSE))])
+    runs = {k: [x for part in parts for x in part[k]] for k in parts[0]}
     print("\nworld 0, nothing copied: shared stretches found", sum(len(a) for _, a in runs["0"]), "in", len(runs["0"]), "cases")
     share, low, named, each = tell("world A, tagged maker", runs["A"], rng)
     false, each_b = tell("world B, third whale", runs["B"], rng, truth=False)
@@ -130,4 +138,5 @@ def main():
         print(f"  {d}: A right {r}, wrong {w}, no name {n}; B named {w2}, no name {n2}")
 
 
-main()
+if __name__ == "__main__":
+    main()
