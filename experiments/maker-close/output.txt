@@ -1,0 +1,25 @@
+sw14_119a b: clean onsets 8 and 4
+sw15_061b c: clean onsets 4 and 4
+sw15_078c d: clean onsets 6 and 23
+sw15_090a b: clean onsets 3 and 3
+sw15_091a b: clean onsets 6 and 5
+sw18_140a b: clean onsets 7 and 6
+sw21_215a b: clean onsets 8 and 7
+
+world 0, nothing copied: shared stretches found 0 in 646 cases
+world A, tagged maker: 1292 cases, 1376 stretches, 850 named (61.8%); right 765 of 850 = 90.0% (95% 87.6% to 91.6%)
+world B, third whale: 646 cases, 678 stretches, 435 named (64.2%) (95% 58.2% to 67.8%)
+
+right one of two tagged whales: NO
+silent for a third whale: NO
+
+no vote
+  A, 5% of clicks missed: 1292 cases, 1333 stretches, 857 named (64.3%); right 632 of 857 = 73.7% (95% 72.3% to 77.2%)
+  A, copy starts mid-train: 1292 cases, 1326 stretches, 787 named (59.4%); right 708 of 787 = 90.0% (95% 88.1% to 92.1%)
+  sw14_119: A right 84, wrong 6, no name 62; B named 37, no name 29
+  sw15_061: A right 44, wrong 7, no name 20; B named 24, no name 11
+  sw15_078: A right 338, wrong 34, no name 211; B named 187, no name 98
+  sw15_090: A right 20, wrong 2, no name 14; B named 11, no name 7
+  sw15_091: A right 70, wrong 10, no name 48; B named 43, no name 23
+  sw18_140: A right 95, wrong 8, no name 70; B named 47, no name 40
+  sw21_215: A right 114, wrong 18, no name 101; B named 86, no name 35

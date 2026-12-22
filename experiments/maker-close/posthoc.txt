@@ -1,0 +1,24 @@
+real close stretches with a name: the named whale's own list lacks 9 of 1555 clicks (0.58%)
+
+rule as in #1338
+  each list misses 0.00%: 792 of 1382 named (57%), right 99.0%
+  each list misses 0.25%: 816 of 1382 named (59%), right 96.4%
+  each list misses 0.50%: 831 of 1381 named (60%), right 93.5%
+  each list misses 0.75%: 843 of 1378 named (61%), right 91.6%
+  each list misses 1.00%: 844 of 1378 named (61%), right 90.4%
+  each list misses 3.00%: 899 of 1368 named (66%), right 78.6%
+  third whale: 391 of 675 named (57.9%)
+
+rule tolerant
+  each list misses 0.00%: 787 of 1382 named (57%), right 99.4%
+  each list misses 0.25%: 767 of 1382 named (55%), right 99.3%
+  each list misses 0.50%: 744 of 1381 named (54%), right 99.3%
+  each list misses 0.75%: 727 of 1378 named (53%), right 99.3%
+  each list misses 1.00%: 710 of 1378 named (52%), right 99.3%
+  each list misses 3.00%: 583 of 1368 named (43%), right 98.1%
+  third whale: 329 of 675 named (48.7%)
+
+Norway pair, rule as in #1338: 45 of 50 named, heard first by the named whale in 100.0% (best clock, p 0.0001)
+  real close stretches: 14_119a/b -; 15_061b/c b, b; 15_078c/d -; 15_090a/b a, b, b; 15_091a/b a, -, a; 18_140a/b a; 21_215a/b -
+Norway pair, rule tolerant: 40 of 50 named, heard first by the named whale in 100.0% (best clock, p 0.0001)
+  real close stretches: 14_119a/b -; 15_061b/c b, b; 15_078c/d -; 15_090a/b a, b, b; 15_091a/b a, -, a; 18_140a/b -; 21_215a/b -
