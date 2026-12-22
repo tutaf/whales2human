@@ -1,0 +1,8 @@
+A0.5 as in #1338: 810 of 1376 named, right 93.8%
+A0.5 tolerant: 749 of 1376 named, right 98.7%
+A0 as in #1338: 789 of 1381 named, right 98.4%
+A0 tolerant: 782 of 1381 named, right 98.8%
+A1 as in #1338: 807 of 1378 named, right 91.3%
+A1 tolerant: 705 of 1378 named, right 98.9%
+B as in #1338: 424 of 666 named (63.7%)
+B tolerant: 365 of 666 named (54.8%)
